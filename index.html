@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -49,7 +49,7 @@ html[dir=ltr] .side-menu{transform:translateX(-110%)}
 </head>
 <body>
 <header><button class="burger" onclick="toggleMenu()" aria-label="القائمة">☰</button><div class="logo">DEWAN<span>BREW</span></div>
-<nav><button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button><a href="#about" data-ar="عن الكافيه" data-en="About">عن الكافيه</a><a href="#menu" data-ar="المنيو" data-en="Menu">المنيو</a><a href="#sweets" data-ar="الحلويات" data-en="Sweets">الحلويات</a><a href="#visit" data-ar="زورنا" data-en="Visit Us">زورنا</a></nav></header>
+<nav><button class="lang-btn" onclick="toggleLang()" id="langBtn">عربي</button><a href="#about" data-ar="عن الكافيه" data-en="About">عن الكافيه</a><a href="#menu" data-ar="المنيو" data-en="Menu">المنيو</a><a href="#sweets" data-ar="الحلويات" data-en="Sweets">الحلويات</a><a href="#visit" data-ar="زورنا" data-en="Visit Us">زورنا</a></nav></header>
 
 <div class="hero"><div class="arch">
 <h1>DEWAN<span>BREW</span></h1>
@@ -106,7 +106,8 @@ html[dir=ltr] .side-menu{transform:translateX(-110%)}
 <footer>DEWANBREW © 2026 — ديوان القهوة اليمنية</footer>
 
 <script>
-let lang='ar';
+let lang='en';
+window.addEventListener('DOMContentLoaded',()=>{lang='ar';toggleLang();});
 function toggleLang(){
   lang = lang==='ar' ? 'en' : 'ar';
   document.documentElement.lang = lang;
