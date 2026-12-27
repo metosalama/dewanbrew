@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEWANBREW — ديوان القهوة اليمنية</title>
+<meta name="description" content="DEWANBREW كافيه مختص في القهوة اليمنية والحلويات الشرقية. ضيافة أصيلة في كل فنجان.">
+<style>
+:root{--brown:#2b1a12;--coffee:#4a2c1a;--sand:#f3e7d3;--cream:#fbf6ec;--gold:#c9a227;--olive:#6b7c4f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--cream);color:var(--brown);line-height:1.8}
+header{position:sticky;top:0;background:rgba(43,26,18,.96);color:var(--sand);padding:14px 6%;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.logo{font-size:26px;font-weight:800;letter-spacing:2px}.logo span{color:var(--gold)}
+nav a{color:var(--sand);text-decoration:none;margin-inline-start:22px;font-weight:600}
+nav a:hover{color:var(--gold)}
+.lang-btn{background:var(--gold);color:var(--brown);border:none;padding:8px 18px;border-radius:30px;font-weight:800;cursor:pointer;font-size:15px}
+.hero{background:radial-gradient(circle at 50% 0%,#6b4226,var(--brown) 70%);color:var(--sand);text-align:center;padding:110px 6% 90px}
+.arch{max-width:760px;margin:auto;border:2px solid var(--gold);border-radius:340px 340px 24px 24px;padding:70px 40px 50px;background:rgba(255,255,255,.04)}
+.hero h1{font-size:56px;letter-spacing:4px}.hero h1 span{color:var(--gold)}
+.hero p{font-size:22px;margin:16px 0 30px}
+.btn{display:inline-block;background:var(--gold);color:var(--brown);padding:13px 34px;border-radius:40px;text-decoration:none;font-weight:800;margin:6px}
+.btn.ghost{background:transparent;color:var(--sand);border:2px solid var(--sand)}
+section{padding:80px 6%;max-width:1150px;margin:auto}
+h2{font-size:36px;text-align:center;margin-bottom:12px}h2::after{content:'';display:block;width:80px;height:4px;background:var(--gold);margin:14px auto;border-radius:4px}
+.sub{text-align:center;color:#7a6552;max-width:680px;margin:0 auto 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border:1px solid #eadfc8;border-radius:180px 180px 20px 20px;padding:44px 26px 28px;text-align:center;box-shadow:0 8px 24px rgba(74,44,26,.07)}
+.card .icon{font-size:44px}.card h3{margin:12px 0 8px;font-size:21px}.card p{color:#7a6552}
+.menu-cat{margin-bottom:48px}.menu-cat h3{font-size:26px;color:var(--coffee);border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:18px}
+.item{display:flex;justify-content:space-between;gap:20px;padding:12px 4px;border-bottom:1px dashed #e2d3b8}
+.item b{font-size:18px}.item p{color:#7a6552}.badge{background:var(--olive);color:#fff;font-size:12px;padding:2px 10px;border-radius:20px;vertical-align:middle}
+.pair{background:var(--sand);border-radius:24px;padding:36px;text-align:center}
+.pair li{list-style:none;font-size:19px;padding:8px}
+.visit{background:var(--brown);color:var(--sand);border-radius:28px;padding:50px;text-align:center}
+.visit p{margin:8px 0;font-size:19px}
+footer{background:var(--brown);text-align:center;padding:26px;color:#c9b391}
+
+.side-menu{position:fixed;top:0;inset-inline-start:0;height:100%;width:270px;background:var(--brown);color:var(--sand);padding:90px 28px;transform:translateX(110%);transition:transform .35s ease;z-index:20;box-shadow:0 0 40px rgba(0,0,0,.35)}
+html[dir=ltr] .side-menu{transform:translateX(-110%)}
+.side-menu.open{transform:translateX(0)!important}
+.side-menu h3{color:var(--gold);letter-spacing:2px;margin-bottom:22px;font-size:22px}
+.side-menu a{display:block;color:var(--sand);text-decoration:none;padding:13px 6px;border-bottom:1px solid rgba(243,231,211,.18);font-size:18px;font-weight:600}
+.side-menu a:hover{color:var(--gold)}
+.burger{background:none;border:2px solid var(--gold);color:var(--gold);border-radius:10px;font-size:20px;padding:4px 13px;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15;display:none}
+.overlay.show{display:block}
+@media(max-width:640px){.hero h1{font-size:38px}nav{display:none}}
+</style>
+</head>
+<body>
+<header><button class="burger" onclick="toggleMenu()" aria-label="القائمة">☰</button><div class="logo">DEWAN<span>BREW</span></div>
+<nav><button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button><a href="#about" data-ar="عن الكافيه" data-en="About">عن الكافيه</a><a href="#menu" data-ar="المنيو" data-en="Menu">المنيو</a><a href="#sweets" data-ar="الحلويات" data-en="Sweets">الحلويات</a><a href="#visit" data-ar="زورنا" data-en="Visit Us">زورنا</a></nav></header>
+
+<div class="hero"><div class="arch">
+<h1>DEWAN<span>BREW</span></h1>
+<p data-ar="ديوان القهوة اليمنية — ضيافة أصيلة في كل فنجان" data-en="The Diwan of Yemeni Coffee — Authentic Hospitality in Every Cup">ديوان القهوة اليمنية — ضيافة أصيلة في كل فنجان</p>
+<a class="btn" href="#menu" data-ar="شوف المنيو" data-en="See the Menu">شوف المنيو</a><a class="btn ghost" href="#visit" data-ar="إزاي توصلنا" data-en="Get Directions">إزاي توصلنا</a>
+</div></div>
+
+<section id="about"><h2 data-ar="عن ديوان برو" data-en="About DEWANBREW">عن ديوان برو</h2>
+<p class="sub" data-ar="كافيه مختص في القهوة اليمنية الأصيلة، نمزج فيه تراث اليمن العريق في القهوة مع بساطة عصرية، ونقدّم مع كل فنجان حلويات شرقية تليق بالضيافة." data-en="A specialty café for authentic Yemeni coffee, blending Yemen's rich coffee heritage with modern simplicity, served with oriental sweets worthy of true hospitality.">كافيه مختص في القهوة اليمنية الأصيلة، نمزج فيه تراث اليمن العريق في القهوة مع بساطة عصرية، ونقدّم مع كل فنجان حلويات شرقية تليق بالضيافة.</p>
+<div class="grid">
+<div class="card"><div class="icon">☕</div><h3 data-ar="بن يمني مختص" data-en="Specialty Yemeni Beans">بن يمني مختص</h3><p data-ar="حبوب قهوة يمنية مختارة من المدرجات الجبلية، تُحمَّص وتُحضَّر على مهل." data-en="Hand-picked Yemeni coffee beans from mountain terraces, roasted and brewed slowly.">حبوب قهوة يمنية مختارة من المدرجات الجبلية، تُحمَّص وتُحضَّر على مهل.</p></div>
+<div class="card"><div class="icon">🌿</div><h3 data-ar="قشر يمني" data-en="Yemeni Qishr">قشر يمني</h3><p data-ar="قشر البن المحمّص مع الزنجبيل والقرفة، مشروب دافئ بحلاوة طبيعية." data-en="Roasted coffee husks with ginger and cinnamon, a warm drink with natural sweetness.">قشر البن المحمّص مع الزنجبيل والقرفة، مشروب دافئ بحلاوة طبيعية.</p></div>
+<div class="card"><div class="icon">🍯</div><h3 data-ar="حلويات شرقية" data-en="Oriental Sweets">حلويات شرقية</h3><p data-ar="بنت الصحن بالعسل وبقلاوة بالفستق وكنافة، رفيق القهوة المثالي." data-en="Bint al-Sahn with honey, pistachio baklava and kunafa — the perfect coffee companions.">بنت الصحن بالعسل وبقلاوة بالفستق وكنافة، رفيق القهوة المثالي.</p></div>
+</div></section>
+
+<section id="menu"><h2 data-ar="المنيو" data-en="Menu">المنيو</h2>
+<div class="menu-cat"><h3 data-ar="قهوة يمنية — بصمتنا" data-en="Yemeni Coffee — Our Signature">قهوة يمنية — بصمتنا</h3>
+<div class="item"><div><b data-ar="قهوة يمنية بالهيل" data-en="Yemeni Coffee with Cardamom">قهوة يمنية بالهيل</b><p data-ar="بن يمني يُحضَّر على مهل مع الهيل، نكهة غنية ودافئة." data-en="Yemeni beans brewed slowly with cardamom, rich and warm.">بن يمني يُحضَّر على مهل مع الهيل، نكهة غنية ودافئة.</p></div></div>
+<div class="item"><div><b data-ar="قشر يمني" data-en="Yemeni Qishr">قشر يمني</b><p data-ar="قشر البن المحمّص مع الزنجبيل والقرفة." data-en="Roasted coffee husks with ginger and cinnamon.">قشر البن المحمّص مع الزنجبيل والقرفة.</p></div></div>
+<div class="item"><div><b data-ar="قهوة على الطريقة التقليدية" data-en="Traditional Yemeni Coffee">قهوة على الطريقة التقليدية</b><p data-ar="تحضير يمني أصيل كما يُقدَّم في المجالس." data-en="Authentic Yemeni preparation, as served in the majlis.">تحضير يمني أصيل كما يُقدَّم في المجالس.</p></div></div>
+<div class="item"><div><b data-ar="بن يمني V60" data-en="Yemeni V60">بن يمني V60</b> <span class="badge" data-ar="مختص" data-en="Specialty">مختص</span><p data-ar="استخلاص يدوي يُبرز نكهات البن اليمني." data-en="Manual pour-over that highlights Yemeni bean flavors.">استخلاص يدوي يُبرز نكهات البن اليمني.</p></div></div>
+</div>
+<div class="menu-cat"><h3 data-ar="قهوة مختصة وإسبريسو" data-en="Specialty Coffee & Espresso">قهوة مختصة وإسبريسو</h3>
+<div class="item"><div><b data-ar="إسبريسو · أمريكانو" data-en="Espresso · Americano">إسبريسو · أمريكانو</b></div></div>
+<div class="item"><div><b data-ar="لاتيه · كابتشينو · فلات وايت" data-en="Latte · Cappuccino · Flat White">لاتيه · كابتشينو · فلات وايت</b></div></div>
+<div class="item"><div><b data-ar="موكا" data-en="Mocha">موكا</b></div></div>
+</div>
+<div class="menu-cat"><h3 data-ar="مشروبات باردة" data-en="Cold Drinks">مشروبات باردة</h3>
+<div class="item"><div><b data-ar="آيس لاتيه · آيس أمريكانو" data-en="Iced Latte · Iced Americano">آيس لاتيه · آيس أمريكانو</b></div></div>
+<div class="item"><div><b data-ar="كولد برو · آيس موكا" data-en="Cold Brew · Iced Mocha">كولد برو · آيس موكا</b></div></div>
+</div></section>
+
+<section id="sweets"><h2 data-ar="حلويات شرقية — رفيق القهوة" data-en="Oriental Sweets — Coffee Companions">حلويات شرقية — رفيق القهوة</h2>
+<div class="grid">
+<div class="card"><div class="icon">🍯</div><h3 data-ar="بنت الصحن بالعسل" data-en="Bint al-Sahn with Honey">بنت الصحن بالعسل</h3><p data-ar="نجمة المنيو، تُقدَّم ساخنة مع العسل." data-en="The star of the menu, served warm with honey.">نجمة المنيو، تُقدَّم ساخنة مع العسل.</p></div>
+<div class="card"><div class="icon">🥜</div><h3 data-ar="بقلاوة بالفستق" data-en="Pistachio Baklava">بقلاوة بالفستق</h3><p data-ar="طبقات مقرمشة وحشوة فستق غنية." data-en="Crisp layers with rich pistachio filling.">طبقات مقرمشة وحشوة فستق غنية.</p></div>
+<div class="card"><div class="icon">🧀</div><h3 data-ar="كنافة" data-en="Kunafa">كنافة</h3><p data-ar="جبن ذائب وقطر خفيف." data-en="Melted cheese with light syrup.">جبن ذائب وقطر خفيف.</p></div>
+<div class="card"><div class="icon">🍰</div><h3 data-ar="بسبوسة" data-en="Basbousa">بسبوسة</h3><p data-ar="طرية ومشبعة بالسمن البلدي." data-en="Soft and rich with ghee.">طرية ومشبعة بالسمن البلدي.</p></div>
+<div class="card"><div class="icon">🌴</div><h3 data-ar="معمول بالتمر" data-en="Date Ma'amoul">معمول بالتمر</h3><p data-ar="رفيق مثالي للقهوة اليمنية بالهيل." data-en="The perfect companion to cardamom Yemeni coffee.">رفيق مثالي للقهوة اليمنية بالهيل.</p></div>
+</div>
+<div class="pair" style="margin-top:40px"><h3 data-ar="اقتراحات الاقتران" data-en="Pairing Suggestions">اقتراحات الاقتران</h3><ul>
+<li data-ar="قهوة يمنية بالهيل + معمول بالتمر" data-en="Cardamom Yemeni Coffee + Date Ma'amoul">قهوة يمنية بالهيل + معمول بالتمر</li>
+<li data-ar="قشر يمني + بنت الصحن بالعسل" data-en="Yemeni Qishr + Bint al-Sahn with Honey">قشر يمني + بنت الصحن بالعسل</li>
+<li data-ar="V60 يمني + بقلاوة بالفستق" data-en="Yemeni V60 + Pistachio Baklava">V60 يمني + بقلاوة بالفستق</li></ul></div>
+</section>
+
+<section id="visit"><div class="visit"><h2 style="color:var(--sand)" data-ar="زورنا" data-en="Visit Us">زورنا</h2>
+<p data-ar="📍 العنوان: قريبًا" data-en="📍 Address: Coming soon">📍 العنوان: قريبًا</p><p data-ar="🕐 مواعيد العمل: قريبًا" data-en="🕐 Opening hours: Coming soon">🕐 مواعيد العمل: قريبًا</p><p data-ar="💬 واتساب: قريبًا" data-en="💬 WhatsApp: Coming soon">💬 واتساب: قريبًا</p>
+</div></section>
+
+<footer>DEWANBREW © 2026 — ديوان القهوة اليمنية</footer>
+
+<script>
+let lang='ar';
+function toggleLang(){
+  lang = lang==='ar' ? 'en' : 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-en]').forEach(el=>{ el.textContent = lang==='ar' ? el.dataset.ar : el.dataset.en; });
+  document.getElementById('langBtn').textContent = lang==='ar' ? 'EN' : 'عربي';
+  document.title = lang==='ar' ? 'DEWANBREW — ديوان القهوة اليمنية' : 'DEWANBREW — Yemeni Coffee Diwan';
+}
+</script>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<aside class="side-menu" id="sideMenu">
+<h3>DEWANBREW</h3>
+<a href="#about" data-ar="عن الكافيه" data-en="About">عن الكافيه</a>
+<a href="#menu" data-ar="المنيو" data-en="Menu">المنيو</a>
+<a href="#sweets" data-ar="الحلويات الشرقية" data-en="Oriental Sweets">الحلويات الشرقية</a>
+<a href="#visit" data-ar="زورنا" data-en="Visit Us">زورنا</a>
+<a href="#" onclick="toggleLang();return false;" data-ar="English" data-en="العربية">English</a>
+</aside>
+<script>
+function toggleMenu(){
+  document.getElementById('sideMenu').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+document.querySelectorAll('.side-menu a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('sideMenu').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}));
+</script>
+</body></html>
