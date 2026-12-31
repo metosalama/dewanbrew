@@ -68,6 +68,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 :root{--bg:#0a0705;--panel:#140d08;--cream:#f3e7d3;--gold:#c9973f;--amber:#e08a2e;--bronze:#9a7b4f;--muted:#b8a58c;--line:rgba(201,151,63,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -323,7 +324,7 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
 </section>
 
 <!-- 04 SHOP -->
-<section id="shop" hidden aria-hidden="true">
+<section id="shop" hidden aria-hidden="true" style="display:none">
   <div class="sec-head reveal">
     <div class="mono" data-en="The Shop // Order From Home" data-ar="المتجر // اطلب من البيت">The Shop // Order From Home</div>
     <h2><span class="slash">// 04</span> <span data-en="Shop" data-ar="المتجر">Shop</span></h2>
@@ -481,6 +482,7 @@ if(location.hash==='#menu')setMenu(true,false);
 const shopSection=document.getElementById('shop'),shopBody=document.getElementById('shopBody'),shopToggle=document.getElementById('shopToggle'),shopClose=document.getElementById('shopClose');
 function setShop(open,scroll){
   shopSection.hidden=!open;
+  shopSection.style.display=open?'':'none';
   shopSection.setAttribute('aria-hidden',open?'false':'true');
   shopBody.classList.toggle('open',open);
   shopBody.setAttribute('aria-hidden',open?'false':'true');
@@ -495,7 +497,7 @@ function setShop(open,scroll){
 shopToggle.addEventListener('click',()=>setShop(shopSection.hidden,false));
 shopClose.addEventListener('click',()=>{setShop(false,false);history.replaceState(null,'',location.pathname+location.search);document.getElementById('menu').scrollIntoView({behavior:reduced?'auto':'smooth'});});
 document.querySelectorAll('a[href="#shop"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setShop(true,true);history.replaceState(null,'','#shop');}));
-if(location.hash==='#shop')setShop(true,false);
+if(location.hash==='#shop'){setShop(false,false);history.replaceState(null,'',location.pathname+location.search);}
 </script>
 </body>
 </html>
