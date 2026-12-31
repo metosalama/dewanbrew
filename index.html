@@ -64,37 +64,6 @@
   ]
 }
 
-// menu collapse: hidden until Menu button is clicked
-const menuBody=document.getElementById('menuBody'),menuToggle=document.getElementById('menuToggle'),menuClose=document.getElementById('menuClose');
-function setMenu(open,scroll){
-  menuBody.classList.toggle('open',open);
-  menuBody.setAttribute('aria-hidden',open?'false':'true');
-  menuToggle.setAttribute('aria-expanded',open?'true':'false');
-  menuToggle.dataset.en=open?'Hide Menu ↑':'View Menu ↓';
-  menuToggle.dataset.ar=open?'إخفاء المنيو ↑':'عرض المنيو ↓';
-  menuToggle.textContent=menuToggle.dataset[lang];
-  if(scroll)document.getElementById('menu').scrollIntoView({behavior:reduced?'auto':'smooth'});
-}
-menuToggle.addEventListener('click',()=>setMenu(!menuBody.classList.contains('open'),false));
-menuClose.addEventListener('click',()=>{setMenu(false,false);document.getElementById('menu').scrollIntoView({behavior:reduced?'auto':'smooth'});});
-document.querySelectorAll('a[href="#menu"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setMenu(true,true);history.replaceState(null,'','#menu');}));
-if(location.hash==='#menu')setMenu(true,false);
-
-// shop collapse: hidden until Shop button is clicked
-const shopBody=document.getElementById('shopBody'),shopToggle=document.getElementById('shopToggle'),shopClose=document.getElementById('shopClose');
-function setShop(open,scroll){
-  shopBody.classList.toggle('open',open);
-  shopBody.setAttribute('aria-hidden',open?'false':'true');
-  shopToggle.setAttribute('aria-expanded',open?'true':'false');
-  shopToggle.dataset.en=open?'Hide Shop ↑':'View Shop ↓';
-  shopToggle.dataset.ar=open?'إخفاء المتجر ↑':'عرض المتجر ↓';
-  shopToggle.textContent=shopToggle.dataset[lang];
-  if(scroll)document.getElementById('shop').scrollIntoView({behavior:reduced?'auto':'smooth'});
-}
-shopToggle.addEventListener('click',()=>setShop(!shopBody.classList.contains('open'),false));
-shopClose.addEventListener('click',()=>{setShop(false,false);document.getElementById('shop').scrollIntoView({behavior:reduced?'auto':'smooth'});});
-document.querySelectorAll('a[href="#shop"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setShop(true,true);history.replaceState(null,'','#shop');}));
-if(location.hash==='#shop')setShop(true,false);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -220,6 +189,9 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
 .menu-toggle,.shop-toggle{cursor:pointer;border:0;font:inherit;display:inline-block}
 .menu-body,.shop-body{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1),opacity .5s ease,visibility .7s,margin-top .7s}
 .menu-body.open,.shop-body.open{grid-template-rows:1fr;opacity:1;visibility:visible;margin-top:44px}
+#shop[hidden]{display:none!important}
+#shop{animation:shopIn .6s ease}
+@keyframes shopIn{from{opacity:0}to{opacity:1}}
 .menu-body-in,.shop-body-in{overflow:hidden;min-height:0}
 .menu-close,.shop-close{margin-top:44px;cursor:pointer;border:0;font:inherit;display:inline-block}
 </style>
@@ -351,7 +323,7 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
 </section>
 
 <!-- 04 SHOP -->
-<section id="shop">
+<section id="shop" hidden aria-hidden="true">
   <div class="sec-head reveal">
     <div class="mono" data-en="The Shop // Order From Home" data-ar="المتجر // اطلب من البيت">The Shop // Order From Home</div>
     <h2><span class="slash">// 04</span> <span data-en="Shop" data-ar="المتجر">Shop</span></h2>
@@ -488,6 +460,42 @@ function update(){
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
 addEventListener('resize',update);
 update();
+
+// menu collapse: hidden until Menu button is clicked
+const menuBody=document.getElementById('menuBody'),menuToggle=document.getElementById('menuToggle'),menuClose=document.getElementById('menuClose');
+function setMenu(open,scroll){
+  menuBody.classList.toggle('open',open);
+  menuBody.setAttribute('aria-hidden',open?'false':'true');
+  menuToggle.setAttribute('aria-expanded',open?'true':'false');
+  menuToggle.dataset.en=open?'Hide Menu ↑':'View Menu ↓';
+  menuToggle.dataset.ar=open?'إخفاء المنيو ↑':'عرض المنيو ↓';
+  menuToggle.textContent=menuToggle.dataset[lang];
+  if(scroll)document.getElementById('menu').scrollIntoView({behavior:reduced?'auto':'smooth'});
+}
+menuToggle.addEventListener('click',()=>setMenu(!menuBody.classList.contains('open'),false));
+menuClose.addEventListener('click',()=>{setMenu(false,false);document.getElementById('menu').scrollIntoView({behavior:reduced?'auto':'smooth'});});
+document.querySelectorAll('a[href="#menu"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setMenu(true,true);history.replaceState(null,'','#menu');}));
+if(location.hash==='#menu')setMenu(true,false);
+
+// shop: fully hidden from homepage until Shop is clicked in navigation
+const shopSection=document.getElementById('shop'),shopBody=document.getElementById('shopBody'),shopToggle=document.getElementById('shopToggle'),shopClose=document.getElementById('shopClose');
+function setShop(open,scroll){
+  shopSection.hidden=!open;
+  shopSection.setAttribute('aria-hidden',open?'false':'true');
+  shopBody.classList.toggle('open',open);
+  shopBody.setAttribute('aria-hidden',open?'false':'true');
+  shopToggle.setAttribute('aria-expanded',open?'true':'false');
+  shopToggle.dataset.en=open?'Hide Shop ↑':'View Shop ↓';
+  shopToggle.dataset.ar=open?'إخفاء المتجر ↑':'عرض المتجر ↓';
+  shopToggle.textContent=shopToggle.dataset[lang];
+  document.querySelectorAll('a[href="#shop"]').forEach(a=>a.setAttribute('aria-expanded',open?'true':'false'));
+  if(open){const head=shopSection.querySelector('.sec-head');if(head)head.classList.add('in');}
+  if(scroll&&open)requestAnimationFrame(()=>shopSection.scrollIntoView({behavior:reduced?'auto':'smooth'}));
+}
+shopToggle.addEventListener('click',()=>setShop(shopSection.hidden,false));
+shopClose.addEventListener('click',()=>{setShop(false,false);history.replaceState(null,'',location.pathname+location.search);document.getElementById('menu').scrollIntoView({behavior:reduced?'auto':'smooth'});});
+document.querySelectorAll('a[href="#shop"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setShop(true,true);history.replaceState(null,'','#shop');}));
+if(location.hash==='#shop')setShop(true,false);
 </script>
 </body>
 </html>
