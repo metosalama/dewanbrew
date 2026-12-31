@@ -168,6 +168,16 @@ h2 .slash{color:var(--amber)}
 .menu-col li{list-style:none;padding:11px 0;border-bottom:1px dashed rgba(201,151,63,.25);color:#e8dcc4}
 .menu-col li small{display:block;color:var(--muted);margin-top:2px}
 .badge{display:inline-block;background:var(--amber);color:#1a1005;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;margin-inline-start:8px;vertical-align:middle}
+.shop-note{color:var(--muted);font-size:17px;line-height:1.8;max-width:720px;margin:-18px 0 38px}
+.shop-cat{font-family:'Oswald';text-transform:uppercase;letter-spacing:.06em;font-size:22px;color:var(--gold);margin:40px 0 16px}
+[dir=rtl] .shop-cat{font-family:'Amiri';font-size:26px}
+.shop-grid{display:grid;gap:14px}
+@media(min-width:820px){.shop-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:560px) and (max-width:819px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
+.shop-card{background:linear-gradient(160deg,rgba(201,151,63,.10),var(--panel) 55%);border:1px solid var(--line);padding:20px 18px;display:flex;flex-direction:column;gap:14px;min-height:118px;justify-content:space-between;transition:border-color .4s,transform .4s}
+.shop-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.shop-card h3{font-size:17px;line-height:1.45}
+.shop-card .soon{align-self:flex-start;border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
 .pair{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .pair span{border:1px solid var(--line);border-radius:999px;padding:9px 18px;color:#e8dcc4}
 .visit-box{border:1px solid var(--line);background:var(--panel);padding:36px 26px;display:grid;gap:16px}
@@ -185,8 +195,9 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
     <a href="#yemeni">01 · <span data-en="Yemeni Coffee" data-ar="القهوة اليمنية">Yemeni Coffee</span></a>
     <a href="#extract">02 · <span data-en="Extraction" data-ar="الاستخلاص">Extraction</span></a>
     <a href="#menu">03 · <span data-en="Menu" data-ar="المنيو">Menu</span></a>
-    <a href="#sweets">04 · <span data-en="Sweets" data-ar="الحلويات">Sweets</span></a>
-    <a href="#visit">05 · <span data-en="Visit" data-ar="زورنا">Visit</span></a>
+    <a href="#shop">04 · <span data-en="Shop" data-ar="المتجر">Shop</span></a>
+    <a href="#sweets">05 · <span data-en="Sweets" data-ar="الحلويات">Sweets</span></a>
+    <a href="#visit">06 · <span data-en="Visit" data-ar="زورنا">Visit</span></a>
   </nav>
   <button id="langBtn">عربي</button>
 </header>
@@ -298,11 +309,52 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
   </div>
 </section>
 
-<!-- 04 SWEETS -->
+<!-- 04 SHOP -->
+<section id="shop">
+  <div class="sec-head reveal">
+    <div class="mono" data-en="The Shop // Order From Home" data-ar="المتجر // اطلب من البيت">The Shop // Order From Home</div>
+    <h2><span class="slash">// 04</span> <span data-en="Shop" data-ar="المتجر">Shop</span></h2>
+    <div class="rule"></div>
+  </div>
+  <p class="shop-note reveal" data-en="Ordering opens soon — browse the products below, prices coming soon." data-ar="الطلب يفتح قريبًا — تصفح المنتجات، والأسعار قريبًا.">Ordering opens soon — browse the products below, prices coming soon.</p>
+  <h3 class="shop-cat reveal" data-en="Yemeni Coffee" data-ar="قهوة يمنية">Yemeni Coffee</h3>
+  <div class="shop-grid">
+    <div class="shop-card reveal"><h3 data-en="Yemeni Coffee with Cardamom" data-ar="قهوة يمنية بالهيل">Yemeni Coffee with Cardamom</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d1"><h3 data-en="Qishr" data-ar="قشر يمني">Qishr</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d2"><h3 data-en="Traditional Yemeni" data-ar="قهوة يمنية تقليدية">Traditional Yemeni</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d3"><h3 data-en="V60 Yemeni" data-ar="بن يمني V60">V60 Yemeni</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+  </div>
+  <h3 class="shop-cat reveal" data-en="Specialty &amp; Espresso" data-ar="قهوة مختصة وإسبريسو">Specialty &amp; Espresso</h3>
+  <div class="shop-grid">
+    <div class="shop-card reveal"><h3 data-en="Espresso" data-ar="إسبريسو">Espresso</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d1"><h3 data-en="Americano" data-ar="أمريكانو">Americano</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d2"><h3 data-en="Latte" data-ar="لاتيه">Latte</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d3"><h3 data-en="Cappuccino" data-ar="كابتشينو">Cappuccino</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal"><h3 data-en="Flat White" data-ar="فلات وايت">Flat White</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d1"><h3 data-en="Mocha" data-ar="موكا">Mocha</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+  </div>
+  <h3 class="shop-cat reveal" data-en="Cold Drinks" data-ar="مشروبات باردة">Cold Drinks</h3>
+  <div class="shop-grid">
+    <div class="shop-card reveal"><h3 data-en="Iced Latte" data-ar="آيس لاتيه">Iced Latte</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d1"><h3 data-en="Iced Americano" data-ar="آيس أمريكانو">Iced Americano</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d2"><h3 data-en="Cold Brew" data-ar="كولد برو">Cold Brew</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d3"><h3 data-en="Iced Mocha" data-ar="آيس موكا">Iced Mocha</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+  </div>
+  <h3 class="shop-cat reveal" data-en="Oriental Sweets" data-ar="حلويات شرقية">Oriental Sweets</h3>
+  <div class="shop-grid">
+    <div class="shop-card reveal"><h3 data-en="Bint Al-Sahn with Honey" data-ar="بنت الصحن بالعسل">Bint Al-Sahn with Honey</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d1"><h3 data-en="Pistachio Baklava" data-ar="بقلاوة بالفستق">Pistachio Baklava</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d2"><h3 data-en="Kunafa" data-ar="كنافة">Kunafa</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal d3"><h3 data-en="Basbousa" data-ar="بسبوسة">Basbousa</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+    <div class="shop-card reveal"><h3 data-en="Date Ma'amoul" data-ar="معمول بالتمر">Date Ma'amoul</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
+  </div>
+</section>
+
+<!-- 05 SWEETS -->
 <section id="sweets">
   <div class="sec-head reveal">
     <div class="mono" data-en="Coffee Companions // Fresh Daily" data-ar="رفيق القهوة // طازج كل يوم">Coffee Companions // Fresh Daily</div>
-    <h2><span class="slash">// 04</span> <span data-en="Oriental Sweets" data-ar="الحلويات الشرقية">Oriental Sweets</span></h2>
+    <h2><span class="slash">// 05</span> <span data-en="Oriental Sweets" data-ar="الحلويات الشرقية">Oriental Sweets</span></h2>
     <div class="rule"></div>
   </div>
   <div class="split">
@@ -325,11 +377,11 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
   </div>
 </section>
 
-<!-- 05 VISIT -->
+<!-- 06 VISIT -->
 <section id="visit">
   <div class="sec-head reveal">
     <div class="mono" data-en="The Diwan Awaits" data-ar="الديوان في انتظارك">The Diwan Awaits</div>
-    <h2><span class="slash">// 05</span> <span data-en="Visit Us" data-ar="زورنا">Visit Us</span></h2>
+    <h2><span class="slash">// 06</span> <span data-en="Visit Us" data-ar="زورنا">Visit Us</span></h2>
     <div class="rule"></div>
   </div>
   <div class="visit-box reveal">
