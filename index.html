@@ -79,6 +79,22 @@ menuToggle.addEventListener('click',()=>setMenu(!menuBody.classList.contains('op
 menuClose.addEventListener('click',()=>{setMenu(false,false);document.getElementById('menu').scrollIntoView({behavior:reduced?'auto':'smooth'});});
 document.querySelectorAll('a[href="#menu"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setMenu(true,true);history.replaceState(null,'','#menu');}));
 if(location.hash==='#menu')setMenu(true,false);
+
+// shop collapse: hidden until Shop button is clicked
+const shopBody=document.getElementById('shopBody'),shopToggle=document.getElementById('shopToggle'),shopClose=document.getElementById('shopClose');
+function setShop(open,scroll){
+  shopBody.classList.toggle('open',open);
+  shopBody.setAttribute('aria-hidden',open?'false':'true');
+  shopToggle.setAttribute('aria-expanded',open?'true':'false');
+  shopToggle.dataset.en=open?'Hide Shop ↑':'View Shop ↓';
+  shopToggle.dataset.ar=open?'إخفاء المتجر ↑':'عرض المتجر ↓';
+  shopToggle.textContent=shopToggle.dataset[lang];
+  if(scroll)document.getElementById('shop').scrollIntoView({behavior:reduced?'auto':'smooth'});
+}
+shopToggle.addEventListener('click',()=>setShop(!shopBody.classList.contains('open'),false));
+shopClose.addEventListener('click',()=>{setShop(false,false);document.getElementById('shop').scrollIntoView({behavior:reduced?'auto':'smooth'});});
+document.querySelectorAll('a[href="#shop"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setShop(true,true);history.replaceState(null,'','#shop');}));
+if(location.hash==='#shop')setShop(true,false);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -201,11 +217,11 @@ h2 .slash{color:var(--amber)}
 footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;color:var(--muted)}
 .trial-tag{position:fixed;bottom:14px;inset-inline-start:14px;z-index:55;background:rgba(20,13,8,.9);border:1px solid var(--gold);color:var(--gold);padding:6px 12px;border-radius:99px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}h1 .line>span{transform:none}}
-.menu-toggle{cursor:pointer;border:0;font:inherit;display:inline-block}
-.menu-body{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1),opacity .5s ease,visibility .7s,margin-top .7s}
-.menu-body.open{grid-template-rows:1fr;opacity:1;visibility:visible;margin-top:44px}
-.menu-body-in{overflow:hidden;min-height:0}
-.menu-close{margin-top:44px;cursor:pointer;border:0;font:inherit;display:inline-block}
+.menu-toggle,.shop-toggle{cursor:pointer;border:0;font:inherit;display:inline-block}
+.menu-body,.shop-body{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1),opacity .5s ease,visibility .7s,margin-top .7s}
+.menu-body.open,.shop-body.open{grid-template-rows:1fr;opacity:1;visibility:visible;margin-top:44px}
+.menu-body-in,.shop-body-in{overflow:hidden;min-height:0}
+.menu-close,.shop-close{margin-top:44px;cursor:pointer;border:0;font:inherit;display:inline-block}
 </style>
 </head>
 <body>
@@ -341,6 +357,8 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
     <h2><span class="slash">// 04</span> <span data-en="Shop" data-ar="المتجر">Shop</span></h2>
     <div class="rule"></div>
   </div>
+  <button class="btn shop-toggle" id="shopToggle" aria-expanded="false" aria-controls="shopBody" data-en="View Shop ↓" data-ar="عرض المتجر ↓">View Shop ↓</button>
+  <div class="shop-body" id="shopBody" aria-hidden="true"><div class="shop-body-in">
   <p class="shop-note reveal" data-en="Ordering opens soon — browse the products below, prices coming soon." data-ar="الطلب يفتح قريبًا — تصفح المنتجات، والأسعار قريبًا.">Ordering opens soon — browse the products below, prices coming soon.</p>
   <h3 class="shop-cat reveal" data-en="Yemeni Coffee" data-ar="قهوة يمنية">Yemeni Coffee</h3>
   <div class="shop-grid">
@@ -373,6 +391,8 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
     <div class="shop-card reveal d3"><h3 data-en="Basbousa" data-ar="بسبوسة">Basbousa</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
     <div class="shop-card reveal"><h3 data-en="Date Ma'amoul" data-ar="معمول بالتمر">Date Ma'amoul</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
   </div>
+  <button class="btn ghost shop-close" id="shopClose" data-en="Hide Shop ↑" data-ar="إخفاء المتجر ↑">Hide Shop ↑</button>
+  </div></div>
 </section>
 
 <!-- 05 SWEETS -->
