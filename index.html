@@ -84,7 +84,7 @@ nav{display:none;gap:22px}nav a{color:var(--muted);text-decoration:none}
 nav a:hover{color:var(--gold)}
 #langBtn{background:transparent;border:1px solid var(--line);color:var(--cream);padding:7px 14px;border-radius:999px;font-family:'IBM Plex Mono';cursor:pointer}
 @media(min-width:760px){nav{display:flex}}
-@media(max-width:759px){header{flex-wrap:wrap;padding:10px 14px 8px;row-gap:8px;background:linear-gradient(180deg,rgba(10,7,5,.95),rgba(10,7,5,.55) 78%,rgba(10,7,5,0))}.logo{font-size:15px}nav{display:flex;order:3;flex:1 1 100%;flex-wrap:wrap;gap:4px 14px;justify-content:space-between}nav a{font-size:10px;letter-spacing:.08em;padding:6px 2px;white-space:nowrap}nav a[href="#shop"],nav a[href="#menu"]{color:var(--gold);font-weight:700}}
+@media(max-width:759px){header{flex-wrap:wrap;padding:10px 14px 8px;row-gap:8px;background:linear-gradient(180deg,rgba(10,7,5,.95),rgba(10,7,5,.55) 78%,rgba(10,7,5,0))}.logo{font-size:15px}nav{display:flex;order:3;flex:1 1 100%;flex-wrap:wrap;gap:4px 14px;justify-content:space-between}nav a{font-size:10px;letter-spacing:.08em;padding:6px 2px;white-space:nowrap}nav a[href="https://shop.dewanbrew.com/"],nav a[href="#menu"]{color:var(--gold);font-weight:700}}
 /* HERO */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .hero-img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:center 30%;will-change:transform;filter:brightness(.82)}
@@ -207,7 +207,7 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
     <a href="#yemeni">01 · <span data-en="Yemeni Coffee" data-ar="القهوة اليمنية">Yemeni Coffee</span></a>
     <a href="#extract">02 · <span data-en="Extraction" data-ar="الاستخلاص">Extraction</span></a>
     <a href="#menu">03 · <span data-en="Menu" data-ar="المنيو">Menu</span></a>
-    <a href="#shop">04 · <span data-en="Shop" data-ar="المتجر">Shop</span></a>
+    <a href="https://shop.dewanbrew.com/">04 · <span data-en="Shop" data-ar="المتجر">Shop</span></a>
     <a href="#sweets">05 · <span data-en="Sweets" data-ar="الحلويات">Sweets</span></a>
     <a href="#visit">06 · <span data-en="Visit" data-ar="زورنا">Visit</span></a>
   </nav>
@@ -325,51 +325,6 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
   </div></div>
 </section>
 
-<!-- 04 SHOP -->
-<section id="shop" hidden aria-hidden="true" style="display:none">
-  <div class="sec-head reveal">
-    <div class="mono" data-en="The Shop // Order From Home" data-ar="المتجر // اطلب من البيت">The Shop // Order From Home</div>
-    <h2><span class="slash">// 04</span> <span data-en="Shop" data-ar="المتجر">Shop</span></h2>
-    <div class="rule"></div>
-  </div>
-  <button class="btn shop-toggle" id="shopToggle" aria-expanded="false" aria-controls="shopBody" data-en="View Shop ↓" data-ar="عرض المتجر ↓">View Shop ↓</button>
-  <div class="shop-body" id="shopBody" aria-hidden="true"><div class="shop-body-in">
-  <p class="shop-note reveal" data-en="Ordering opens soon — browse the products below, prices coming soon." data-ar="الطلب يفتح قريبًا — تصفح المنتجات، والأسعار قريبًا.">Ordering opens soon — browse the products below, prices coming soon.</p>
-  <h3 class="shop-cat reveal" data-en="Yemeni Coffee" data-ar="قهوة يمنية">Yemeni Coffee</h3>
-  <div class="shop-grid">
-    <div class="shop-card reveal"><h3 data-en="Yemeni Coffee with Cardamom" data-ar="قهوة يمنية بالهيل">Yemeni Coffee with Cardamom</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d1"><h3 data-en="Qishr" data-ar="قشر يمني">Qishr</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d2"><h3 data-en="Traditional Yemeni" data-ar="قهوة يمنية تقليدية">Traditional Yemeni</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d3"><h3 data-en="V60 Yemeni" data-ar="بن يمني V60">V60 Yemeni</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-  </div>
-  <h3 class="shop-cat reveal" data-en="Specialty &amp; Espresso" data-ar="قهوة مختصة وإسبريسو">Specialty &amp; Espresso</h3>
-  <div class="shop-grid">
-    <div class="shop-card reveal"><h3 data-en="Espresso" data-ar="إسبريسو">Espresso</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d1"><h3 data-en="Americano" data-ar="أمريكانو">Americano</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d2"><h3 data-en="Latte" data-ar="لاتيه">Latte</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d3"><h3 data-en="Cappuccino" data-ar="كابتشينو">Cappuccino</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal"><h3 data-en="Flat White" data-ar="فلات وايت">Flat White</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d1"><h3 data-en="Mocha" data-ar="موكا">Mocha</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-  </div>
-  <h3 class="shop-cat reveal" data-en="Cold Drinks" data-ar="مشروبات باردة">Cold Drinks</h3>
-  <div class="shop-grid">
-    <div class="shop-card reveal"><h3 data-en="Iced Latte" data-ar="آيس لاتيه">Iced Latte</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d1"><h3 data-en="Iced Americano" data-ar="آيس أمريكانو">Iced Americano</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d2"><h3 data-en="Cold Brew" data-ar="كولد برو">Cold Brew</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d3"><h3 data-en="Iced Mocha" data-ar="آيس موكا">Iced Mocha</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-  </div>
-  <h3 class="shop-cat reveal" data-en="Oriental Sweets" data-ar="حلويات شرقية">Oriental Sweets</h3>
-  <div class="shop-grid">
-    <div class="shop-card reveal"><h3 data-en="Bint Al-Sahn with Honey" data-ar="بنت الصحن بالعسل">Bint Al-Sahn with Honey</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d1"><h3 data-en="Pistachio Baklava" data-ar="بقلاوة بالفستق">Pistachio Baklava</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d2"><h3 data-en="Kunafa" data-ar="كنافة">Kunafa</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal d3"><h3 data-en="Basbousa" data-ar="بسبوسة">Basbousa</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-    <div class="shop-card reveal"><h3 data-en="Date Ma'amoul" data-ar="معمول بالتمر">Date Ma'amoul</h3><span class="soon" data-en="Coming soon" data-ar="قريبًا">Coming soon</span></div>
-  </div>
-  <button class="btn ghost shop-close" id="shopClose" data-en="Hide Shop ↑" data-ar="إخفاء المتجر ↑">Hide Shop ↑</button>
-  </div></div>
-</section>
-
 <!-- 05 SWEETS -->
 <section id="sweets">
   <div class="sec-head reveal">
@@ -482,26 +437,6 @@ menuClose.addEventListener('click',()=>{setMenu(false,false);document.getElement
 document.querySelectorAll('a[href="#menu"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setMenu(true,true);history.replaceState(null,'','#menu');}));
 if(location.hash==='#menu')setMenu(true,false);
 
-// shop: fully hidden from homepage until Shop is clicked in navigation
-const shopSection=document.getElementById('shop'),shopBody=document.getElementById('shopBody'),shopToggle=document.getElementById('shopToggle'),shopClose=document.getElementById('shopClose');
-function setShop(open,scroll){
-  shopSection.hidden=!open;
-  shopSection.style.display=open?'':'none';
-  shopSection.setAttribute('aria-hidden',open?'false':'true');
-  shopBody.classList.toggle('open',open);
-  shopBody.setAttribute('aria-hidden',open?'false':'true');
-  shopToggle.setAttribute('aria-expanded',open?'true':'false');
-  shopToggle.dataset.en=open?'Hide Shop ↑':'View Shop ↓';
-  shopToggle.dataset.ar=open?'إخفاء المتجر ↑':'عرض المتجر ↓';
-  shopToggle.textContent=shopToggle.dataset[lang];
-  document.querySelectorAll('a[href="#shop"]').forEach(a=>a.setAttribute('aria-expanded',open?'true':'false'));
-  if(open){const head=shopSection.querySelector('.sec-head');if(head)head.classList.add('in');}
-  if(scroll&&open)requestAnimationFrame(()=>shopSection.scrollIntoView({behavior:reduced?'auto':'smooth'}));
-}
-shopToggle.addEventListener('click',()=>setShop(shopSection.hidden,false));
-shopClose.addEventListener('click',()=>{setShop(false,false);history.replaceState(null,'',location.pathname+location.search);document.getElementById('menu').scrollIntoView({behavior:reduced?'auto':'smooth'});});
-document.querySelectorAll('a[href="#shop"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setShop(true,true);history.replaceState(null,'','#shop');}));
-if(location.hash==='#shop'){setShop(false,false);history.replaceState(null,'',location.pathname+location.search);}
 </script>
 </body>
 </html>
